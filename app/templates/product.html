@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="{{.Preferences.Language}}">
+<head>
+    {{template "page-head" .}}
+    <title>{{.Data.Name}} - {{.Text.Shop}}</title>
+</head>
+<body>
+    {{template "navigation" .}}
+
+    <h1>{{.Data.Name}}</h1>
+    <p>{{.Text.Category}}: {{.Data.Category}}</p>
+    <p><b>{{.Text.Price}}: {{.Data.Price}} ₽</b></p>
+    <p>{{.Data.Description}}</p>
+
+    <section id="documents">
+        <h2>{{.Text.Documents}}</h2>
+        {{if .Data.PDFs}}
+        <ul>
+            {{range .Data.PDFs}}
+            <li><a href="/product/pdf/{{.ID}}" download>{{$.Text.DownloadPDF}} {{.FileName}}</a></li>
+            {{end}}
+        </ul>
+        {{else}}
+        <p>{{.Text.NoDocuments}}</p>
+        {{end}}
+        <form method="post" action="/product/pdf?id={{.Data.ID}}" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+            <p><label>{{.Text.ChoosePDF}} <input type="file" name="pdf" accept="application/pdf,.pdf" required></label></p>
+            <button type="submit">{{.Text.AttachPDF}}</button>
+        </form>
+    </section>
+
+    <p><a href="/">← {{.Text.BackToCatalog}}</a></p>
+
+    <hr>
+    <p><small>
+        {{.Text.Proxy}}: X-Real-IP = {{.RealIP}}, X-Forwarded-For = {{.Forwarded}}
+    </small></p>
+</body>
+</html>

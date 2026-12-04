@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{.Preferences.Language}}">
+<head>
+    {{template "page-head" .}}
+    <title>{{.Text.Catalog}} - {{.Text.Shop}}</title>
+</head>
+<body>
+    {{template "navigation" .}}
+
+    <h1>{{.Text.CatalogTitle}}</h1>
+    <form id="preferences" method="post" action="/preferences">
+        <h2>{{.Text.Preferences}}</h2>
+        <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+        <p><label>{{.Text.Name}} <input name="name" value="{{.Preferences.Name}}" maxlength="40"></label></p>
+        <p><label>{{.Text.Theme}}
+            <select name="theme">
+                <option value="light"{{if eq .Preferences.Theme "light"}} selected{{end}}>{{.Text.Light}}</option>
+                <option value="dark"{{if eq .Preferences.Theme "dark"}} selected{{end}}>{{.Text.Dark}}</option>
+            </select>
+        </label></p>
+        <p><label>{{.Text.Language}}
+            <select name="language">
+                <option value="ru"{{if eq .Preferences.Language "ru"}} selected{{end}}>Русский</option>
+                <option value="en"{{if eq .Preferences.Language "en"}} selected{{end}}>English</option>
+            </select>
+        </label></p>
+        <p><button type="submit">{{.Text.Save}}</button></p>
+    </form>
+
+    <table border="1" cellpadding="6">
+        <tr><th>{{.Text.Product}}</th><th>{{.Text.Category}}</th><th>{{.Text.Price}}</th></tr>
+        {{range .Data}}
+        <tr>
+            <td><a href="/product?id={{.ID}}">{{.Name}}</a></td>
+            <td>{{.Category}}</td>
+            <td>{{.Price}} ₽</td>
+        </tr>
+        {{end}}
+    </table>
+
+    <hr>
+</body>
+</html>

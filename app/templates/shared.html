@@ -1,0 +1,10 @@
+{{define "page-head"}}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="{{.Preferences.Theme}}">
+{{end}}
+
+{{define "navigation"}}
+    <nav><a href="/">{{.Text.Catalog}}</a> | <a href="/delivery.html">{{.Text.Delivery}}</a> | <a href="/contacts.html">{{.Text.Contacts}}</a> | <a href="/#preferences">{{.Text.Preferences}}</a></nav>
+    {{if .Preferences.Name}}<p>{{.Text.Greeting}}, {{.Preferences.Name}}!</p>{{end}}
+{{end}}
